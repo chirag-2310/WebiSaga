@@ -4,6 +4,8 @@ import romanceCover from "@assets/generated_images/romance_comic_cover_high_scho
 import actionCover from "@assets/generated_images/action_manhwa_cover_dark_fantasy.png";
 import sliceCover from "@assets/generated_images/slice_of_life_comic_cover_cozy_cafe.png";
 import scifiCover from "@assets/generated_images/sci-fi_cyberpunk_comic_cover.png";
+import comedyCover from "@assets/generated_images/comedy_webtoon_cover_developer_life.png";
+import fantasyRomanceCover from "@assets/generated_images/fantasy_romance_webtoon_cover_princess.png";
 
 // --- Types ---
 
@@ -144,7 +146,7 @@ export const MOCK_SERIES: Series[] = [
   {
     id: "6",
     title: "Daily Life of a Dev",
-    coverImage: "https://placehold.co/600x800/34495e/ffffff?text=Dev+Life",
+    coverImage: comedyCover,
     authors: ["CodeMonkey"],
     genres: ["Comedy", "Slice of Life"],
     description: "Bugs, features, and coffee. The life of a developer.",
@@ -152,7 +154,7 @@ export const MOCK_SERIES: Series[] = [
     likes: "2K",
     subscribers: "1K",
     rating: 8.5,
-    updateSchedule: "IRREGULAR",
+    updateSchedule: "EVERY THURSDAY",
     tags: ["Tech", "Humor"],
     isOriginal: false,
     isCanvas: true,
@@ -161,7 +163,7 @@ export const MOCK_SERIES: Series[] = [
   {
     id: "7",
     title: "The Lost Princess",
-    coverImage: "https://placehold.co/600x800/9b59b6/ffffff?text=Princess",
+    coverImage: fantasyRomanceCover,
     authors: ["IndieArtist"],
     genres: ["Fantasy", "Romance"],
     description: "A princess wakes up in a modern world with no memory.",

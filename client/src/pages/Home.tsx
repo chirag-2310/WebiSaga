@@ -13,25 +13,40 @@ export default function Home() {
   const trendingSeries = MOCK_SERIES.slice(0, 4);
   const popularSeries = MOCK_SERIES.slice(1, 5);
 
+  // Day Mapping
+  const dayMapping: Record<string, string> = {
+    "Mon": "MONDAY",
+    "Tue": "TUESDAY",
+    "Wed": "WEDNESDAY",
+    "Thu": "THURSDAY",
+    "Fri": "FRIDAY",
+    "Sat": "SATURDAY",
+    "Sun": "SUNDAY"
+  };
+
+  const dailySeries = MOCK_SERIES.filter(series => 
+    series.updateSchedule.includes(dayMapping[activeDay])
+  );
+
   return (
-    <div className="space-y-10 animate-in fade-in duration-500">
+    <div className="space-y-10 animate-in fade-in duration-500 pb-8">
       {/* Hero Section */}
-      <section className="relative rounded-2xl overflow-hidden aspect-[16/9] md:aspect-[21/9] shadow-md group cursor-pointer">
+      <section className="relative rounded-2xl overflow-hidden aspect-[4/5] md:aspect-[21/9] shadow-md group cursor-pointer">
         <Link href={`/series/${featuredSeries.id}`}>
           <img 
             src={featuredSeries.coverImage} 
             alt={featuredSeries.title} 
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 md:p-10 text-white">
-            <span className="bg-primary text-white text-xs font-bold px-2 py-1 rounded-full w-fit mb-3">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 md:p-10 text-white">
+            <span className="bg-primary text-white text-xs font-bold px-2 py-1 rounded-full w-fit mb-3 shadow-sm">
               FEATURED
             </span>
-            <h1 className="text-3xl md:text-5xl font-display font-bold mb-2">{featuredSeries.title}</h1>
-            <p className="text-sm md:text-lg text-white/90 line-clamp-2 max-w-2xl mb-4">
+            <h1 className="text-3xl md:text-5xl font-display font-bold mb-2 leading-tight">{featuredSeries.title}</h1>
+            <p className="text-sm md:text-lg text-white/90 line-clamp-2 max-w-2xl mb-4 font-medium">
               {featuredSeries.description}
             </p>
-            <button className="bg-primary text-white font-bold py-2 px-6 rounded-full w-fit hover:bg-primary/90 transition-colors shadow-lg">
+            <button className="bg-primary text-white font-bold py-3 px-8 rounded-full w-fit hover:bg-primary/90 transition-all shadow-lg active:scale-95">
               Read Now
             </button>
           </div>
@@ -40,13 +55,13 @@ export default function Home() {
 
       {/* Trending & Popular */}
       <section>
-        <div className="flex items-center space-x-6 mb-6 border-b">
+        <div className="flex items-center space-x-6 mb-6 border-b overflow-x-auto scrollbar-hide">
           {["Trending", "Popular"].map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={cn(
-                "pb-3 text-lg font-bold transition-colors relative",
+                "pb-3 text-lg font-bold transition-colors relative whitespace-nowrap",
                 activeTab === tab ? "text-foreground" : "text-muted-foreground hover:text-foreground/70"
               )}
             >
@@ -67,20 +82,23 @@ export default function Home() {
 
       {/* Daily Schedule */}
       <section>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-6">
            <h2 className="text-xl font-bold font-display">Daily Schedule</h2>
+           <span className="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">
+             {activeDay.toUpperCase()}
+           </span>
         </div>
         
-        <div className="flex space-x-2 overflow-x-auto pb-4 scrollbar-hide">
+        <div className="flex space-x-3 overflow-x-auto pb-4 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
           {DAYS.map(day => (
             <button
               key={day}
               onClick={() => setActiveDay(day)}
               className={cn(
-                "flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold transition-all",
+                "flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold transition-all border-2",
                 activeDay === day 
-                  ? "bg-primary text-white shadow-md scale-105" 
-                  : "bg-secondary text-muted-foreground hover:bg-secondary/80"
+                  ? "bg-primary text-white border-primary shadow-md scale-110" 
+                  : "bg-background text-muted-foreground border-transparent hover:bg-secondary"
               )}
             >
               {day}
@@ -88,11 +106,18 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-           {MOCK_SERIES.slice(0, 4).map(series => (
-             <SeriesCard key={series.id} series={series} />
-           ))}
-        </div>
+        {dailySeries.length > 0 ? (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
+             {dailySeries.map(series => (
+               <SeriesCard key={series.id} series={series} />
+             ))}
+          </div>
+        ) : (
+          <div className="py-10 text-center text-muted-foreground bg-secondary/30 rounded-xl mt-4 border border-dashed">
+            <p className="font-medium">No series scheduled for {activeDay}.</p>
+            <p className="text-xs mt-1">Check back later!</p>
+          </div>
+        )}
       </section>
 
       {/* Canvas Section */}
