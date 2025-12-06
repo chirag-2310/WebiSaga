@@ -1,0 +1,210 @@
+You are an expert frontend engineer and product designer.
+
+Build a VISUAL PROTOTYPE (no backend) of a web app similar to WEBTOON: a mobile-first comic/manga/manhwa reader platform.
+
+Overall requirements:
+- Tech stack: React (SPA), modern JSX, functional components, hooks.
+- Styling: Tailwind CSS (preferred) or clean custom CSS with utility-style classes.
+- Routing: Client-side routing (e.g., React Router) to simulate multiple screens.
+- Data: Use in-memory mock data (arrays/objects/JSON) inside the frontend only. NO API calls, NO backend, NO database. You can simulate state changes with React hooks.
+- Purpose: This is a clickable UI prototype for designers and PMs to explore flows. Code quality matters less than clear structure, naming, and UX.
+
+Branding & visual style:
+- Clean, friendly comic-reading aesthetic.
+- Primary accent color in the green family, similar vibe to WEBTOON, but NOT copying exact branding.
+- Rounded cards, pill-shaped filters, soft shadows.
+- Mobile-first layout that also looks good on desktop.
+- Use a sticky top navigation on desktop and a bottom tab bar on mobile.
+
+App name:
+- Use a placeholder brand like “WebiSaga” instead of WEBTOON. 
+
+Core entities (mocked):
+- Series: {id, title, coverImage, authors, genres, description, views, likes, subscribers, rating, updateSchedule, tags, isOriginal, isCanvas}
+- Episode: {id, seriesId, title, number, releaseDate, likes, commentsCount, thumbnailImage}
+- Page/Panel: {id, episodeId, imageUrl or placeholder, altText}
+- User (mock): {id, username, avatarUrl, isCreator, subscriptions, recentlyRead, favorites}
+- Comment (mock): {id, episodeId, authorName, avatarUrl, timestamp, text, likes}
+
+PAGES / SCREENS TO IMPLEMENT
+
+1) Global App Shell
+- Top nav bar (desktop/tablet):
+  - Left: logo (PanelVerse text logo).
+  - Center: menu links: Originals, Canvas, Categories, Rankings, Daily, Creators 101 (non-functional link), Publish.
+  - Right: search icon/input, “Log In” button, generic user avatar when “logged in”.
+- Bottom tab bar (mobile):
+  - Tabs: Home, Discover, Library, Profile.
+  - Icons can be basic SVGs or text-only.
+- Support responsive layout with breakpoints.
+
+2) Home / Landing Page (Home tab)
+- Sections laid out vertically:
+  1. Hero banner:
+     - A large banner with a featured series: cover, title, short tagline, CTA button “Continue Reading”.
+  2. “Trending & Popular”:
+     - Tabbed control: [Trending] [Popular].
+     - Horizontal scrollable carousel of series cards.
+     - Each card: cover image, title, genre pill, small badges (e.g., “UP”, “NEW” as mock chips).
+  3. “Popular by Category”:
+     - Horizontal genre tabs: Drama, Fantasy, Comedy, Action, Slice of Life, Romance, Superhero, Sci-fi, etc.
+     - Below: grid or horizontal carousels of series cards filtered by selected genre.
+     - Each card shows title, cover, and a simple “Views” label using mock numbers.
+  4. “Daily Schedule”:
+     - Tabs: Mon, Tue, Wed, Thu, Fri, Sat, Sun, Completed.
+     - For each day, show a list of series that “update” that day, each with a tiny label like “UP EVERY TUESDAY”.
+  5. “More stories from indie creators (Canvas)”:
+     - A simple section with Canvas series cards (isCanvas = true).
+     - CTA button “Explore Canvas”.
+
+3) Discover / Explore Page (Discover tab)
+- Search & filter UX:
+  - Large search bar at the top: type to filter series by title or author in the frontend.
+- Genre & filter chips:
+  - A row of genre filters (select multiple or one at a time).
+  - Sort dropdown: [Most Popular, Newest, Top Rated, A–Z].
+- Results grid:
+  - Responsive grid of series cards.
+  - Each card:
+    - Cover image.
+    - Title.
+    - Author(s).
+    - Genres (as small pills).
+    - Short stat line (e.g., “123M views • 4.8★”).
+  - Filters and sort update the list client-side using mocked data.
+
+4) Rankings Page
+- Tabs (or pill buttons) at top:
+  - [Top Originals] [Top Canvas] [By Genre].
+- Top Originals:
+  - Vertical ranking list with numbered rows (#1, #2, #3…).
+  - Each row: small cover, title, genre, views, subscribers.
+- Top Canvas:
+  - Same layout, but filtering by isCanvas = true.
+- By Genre:
+  - Genre dropdown + ranked list for selected genre.
+- Use subtle highlight for top 3 entries.
+
+5) Categories Page
+- Show all genres as big tiles:
+  - Each tile: icon/emoji, genre name, short description.
+  - Click a tile to navigate to a “Category Detail” sub-page or route.
+- Category Detail View:
+  - Title: e.g., “Fantasy”.
+  - Tabs: [Popular], [New], [Completed].
+  - List/grid of series filtered to that genre with those states.
+
+6) Series Detail Page
+- URL pattern like /series/:seriesId.
+- Layout:
+  - Left: large cover image and series metadata.
+  - Right (or below on mobile):
+    - Title, genre tags.
+    - Authors list (with clickable chips that could filter series by that author, client-side).
+    - Stats row: views, subscribers, rating (e.g., ★ 4.9).
+    - Update schedule text: “UP EVERY TUESDAY” (use mock text).
+    - Description/blurb (a few paragraphs of text).
+    - Buttons:
+      - “Subscribe” (toggle state, updates a badge in Library).
+      - “Start from Episode 1”.
+  - Episode list:
+    - Reversed order (latest first).
+    - Each row shows:
+      - Episode number and title.
+      - Release date.
+      - Likes count.
+      - Thumbnail.
+      - A “Read” button that goes to the reader page.
+    - Simple pagination UI at bottom (front-end only; just paginate the mock list).
+  - “You may also like” section:
+    - 3–6 related series cards.
+
+7) Reader / Episode Viewer Page
+- URL pattern like /series/:seriesId/episode/:episodeId.
+- Layout:
+  - Top sticky bar:
+    - Back button to Series Detail.
+    - Series title and current episode title.
+    - “Prev” and “Next” episode buttons.
+    - Dropdown or button to open an “Episode list” drawer.
+  - Main content:
+    - Vertical column of “comic panels”.
+    - Use placeholder images or colored rectangles with “Panel” text to simulate long-scroll reading.
+  - Engagement bar (fixed near bottom or at top):
+    - “Like” button (toggles and updates a mock counter).
+    - “Comment” button that scrolls to comment section.
+    - “Share” button (no real sharing; maybe open a simple modal with a fake URL).
+  - Comments section at the bottom:
+    - Static list of comments from mocked data.
+    - Each comment: avatar, name, timestamp, text, like button.
+    - A “Leave a comment” input that updates a local state-only list (no persistence across refresh).
+
+8) Canvas (Indie Creators) Page
+- Explain visually that this section is for indie creators.
+- Hero banner: “More stories from indie creators”.
+- Filters:
+  - Genre chips.
+  - Sort: [Rising], [Popular], [New].
+- List/grid of Canvas-only series (isCanvas = true).
+- “Become a creator” promo panel:
+  - Short text describing benefits.
+  - Button leading to the Creator Dashboard / Publish page.
+
+9) Library Page (Library tab)
+- Sections:
+  - “Subscribed Series”:
+    - Cards for series the mock user is “subscribed” to.
+  - “Recently Read”:
+    - List of episodes with “Continue reading” buttons.
+  - “Favorites”:
+    - Series marked as favorite (if you want to add a star/favorite toggle).
+- All data is from in-memory state; subscriptions are toggled via UI interactions in the prototype.
+
+10) Profile & Settings Page (Profile tab)
+- Show mock user profile:
+  - Avatar, display name, “Edit Profile” button (no real update).
+  - A few stats: number of subscriptions, comments posted (mocked).
+- Settings section:
+  - Dark mode toggle (implement as real client-side theme toggle).
+  - Language selector dropdown (e.g., English, Español, Français, Deutsch, etc.) – no real translations, just change a “Selected language” label.
+  - Notification preferences (checkboxes/toggles, only updating local state).
+- About/links section:
+  - Fake “Help”, “Terms”, “Privacy” links that can open simple placeholder modals or pages.
+
+11) Auth UI (Mocked Only)
+- Clicking “Log In” or profile when logged out:
+  - Opens a modal with two tabs: [Log In] [Sign Up].
+  - Simple form fields: email, password, username (for sign up).
+  - A “Log In” button that just sets a local “isLoggedIn” state.
+- No actual validation, just minimal UX feedback (e.g., show a fake error if fields are empty).
+
+12) Creator Dashboard / Publish Page (Mock)
+- Accessible via top navigation “Publish” and/or “Creators 101”.
+- Layout:
+  - Intro text explaining publishing.
+  - A “My Series” table:
+    - Columns: Cover, Title, Status (Draft/Published), EpisodesCount, Views (mocked).
+  - “Create new series” button:
+    - Opens a form with inputs for title, cover URL (or upload placeholder), genres (multi-select), short description.
+    - Submitting adds a new mock series row to the table for this session only.
+  - “Upload Episode” area:
+    - Choose a series (dropdown).
+    - Episode title, number, release date, and a fake “upload panels” step (e.g., list of panel placeholders).
+    - Submitting adds an episode to that series in local state.
+
+13) Responsiveness & UX polish
+- Ensure key views (Home, Series Detail, Reader, Library, Profile) are optimized for mobile width first.
+- Use skeleton loaders or subtle loading placeholders when switching routes (simulated only with state).
+- Use hover/focus states for clickable elements.
+- Use consistent spacing, typography scale, and card layout.
+
+Constraints recap:
+- NO backend, NO external APIs.
+- All data is mocked in the frontend.
+- Use React components with clear structure and comments explaining major sections, so designers and PMs can navigate the code.
+- Focus on clarity of UX flows: discovery → select series → read episodes → subscribe → manage library → explore creator tools.
+
+Deliverables:
+- A single-page React application with multiple routes/views as described.
+- Cleanly organized components (e.g., /components, /pages).
+- Enough mocked data to make the prototype feel “alive” (dozens of series, episodes, and a few comments).
