@@ -6,6 +6,9 @@ import sliceCover from "@assets/generated_images/slice_of_life_comic_cover_cozy_
 import scifiCover from "@assets/generated_images/sci-fi_cyberpunk_comic_cover.png";
 import comedyCover from "@assets/generated_images/comedy_webtoon_cover_developer_life.png";
 import fantasyRomanceCover from "@assets/generated_images/fantasy_romance_webtoon_cover_princess.png";
+import ghostCover from "@assets/generated_images/ghost_roommate_webtoon_cover.png";
+import spaceCover from "@assets/generated_images/space_courier_sci-fi_cover.png";
+import cookingCover from "@assets/generated_images/magic_cooking_fantasy_cover.png";
 
 // --- Types ---
 
@@ -180,7 +183,7 @@ export const MOCK_SERIES: Series[] = [
   {
     id: "8",
     title: "My Roommate is a Ghost",
-    coverImage: "https://placehold.co/600x800/2c3e50/ffffff?text=Ghost+Roomie",
+    coverImage: ghostCover,
     authors: ["SpookyDraws"],
     genres: ["Comedy", "Supernatural"],
     description: "Living with a ghost isn't scary, it's just annoying.",
@@ -197,7 +200,7 @@ export const MOCK_SERIES: Series[] = [
   {
     id: "9",
     title: "Space Courier",
-    coverImage: "https://placehold.co/600x800/16a085/ffffff?text=Space+Courier",
+    coverImage: spaceCover,
     authors: ["StarWalker"],
     genres: ["Sci-fi", "Action"],
     description: "Delivering packages across the galaxy, one danger at a time.",
@@ -214,7 +217,7 @@ export const MOCK_SERIES: Series[] = [
   {
     id: "10",
     title: "Cooking with Magic",
-    coverImage: "https://placehold.co/600x800/e67e22/ffffff?text=Magic+Chef",
+    coverImage: cookingCover,
     authors: ["ChefWitch"],
     genres: ["Fantasy", "Slice of Life"],
     description: "Every dish has a magical side effect.",

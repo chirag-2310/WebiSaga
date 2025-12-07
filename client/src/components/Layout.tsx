@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Home, Search, Library, User, Menu, X, Globe, Trophy, PenTool } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import {
   Sheet,
@@ -19,6 +19,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   // Hide nav on reader page for immersive experience
   const isReader = location.includes("/reader/");
+
+  // Scroll to top on route change
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans pb-20 md:pb-0">
