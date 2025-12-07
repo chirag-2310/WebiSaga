@@ -176,6 +176,57 @@ export const MOCK_SERIES: Series[] = [
     isOriginal: false,
     isCanvas: true,
     status: "Ongoing"
+  },
+  {
+    id: "8",
+    title: "My Roommate is a Ghost",
+    coverImage: "https://placehold.co/600x800/2c3e50/ffffff?text=Ghost+Roomie",
+    authors: ["SpookyDraws"],
+    genres: ["Comedy", "Supernatural"],
+    description: "Living with a ghost isn't scary, it's just annoying.",
+    views: "45K",
+    likes: "1.5K",
+    subscribers: "800",
+    rating: 8.9,
+    updateSchedule: "EVERY FRIDAY",
+    tags: ["Ghost", "Roommates"],
+    isOriginal: false,
+    isCanvas: true,
+    status: "Ongoing"
+  },
+  {
+    id: "9",
+    title: "Space Courier",
+    coverImage: "https://placehold.co/600x800/16a085/ffffff?text=Space+Courier",
+    authors: ["StarWalker"],
+    genres: ["Sci-fi", "Action"],
+    description: "Delivering packages across the galaxy, one danger at a time.",
+    views: "30K",
+    likes: "1K",
+    subscribers: "500",
+    rating: 8.7,
+    updateSchedule: "EVERY MONDAY",
+    tags: ["Space", "Action"],
+    isOriginal: false,
+    isCanvas: true,
+    status: "Ongoing"
+  },
+  {
+    id: "10",
+    title: "Cooking with Magic",
+    coverImage: "https://placehold.co/600x800/e67e22/ffffff?text=Magic+Chef",
+    authors: ["ChefWitch"],
+    genres: ["Fantasy", "Slice of Life"],
+    description: "Every dish has a magical side effect.",
+    views: "80K",
+    likes: "3.5K",
+    subscribers: "2K",
+    rating: 9.4,
+    updateSchedule: "EVERY SUNDAY",
+    tags: ["Cooking", "Magic"],
+    isOriginal: false,
+    isCanvas: true,
+    status: "Ongoing"
   }
 ];
 

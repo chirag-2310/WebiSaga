@@ -30,14 +30,21 @@ export default function Profile() {
     <div className="max-w-2xl mx-auto space-y-8 animate-in fade-in duration-500">
       
       {/* Profile Header */}
-      <div className="flex items-center space-x-6 p-6 bg-card rounded-2xl shadow-sm border">
+      <div className="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6 p-6 bg-card rounded-2xl shadow-sm border text-center md:text-left">
         <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-background shadow-md">
           <img src={user.avatar} alt="Avatar" className="w-full h-full bg-secondary" />
         </div>
-        <div>
-          <h1 className="text-2xl font-display font-bold">{user.username}</h1>
-          <p className="text-muted-foreground text-sm mb-4">Member since 2024</p>
-          <div className="flex space-x-6 text-sm">
+        <div className="flex-1">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <div>
+              <h1 className="text-2xl font-display font-bold">{user.username}</h1>
+              <p className="text-muted-foreground text-sm">Member since 2024</p>
+            </div>
+            <button className="mt-4 md:mt-0 px-4 py-2 border rounded-full text-sm font-medium hover:bg-secondary transition-colors w-full md:w-auto">
+              Edit Profile
+            </button>
+          </div>
+          <div className="flex justify-center md:justify-start space-x-6 text-sm">
             <div className="text-center">
               <div className="font-bold text-lg">{user.stats.read}</div>
               <div className="text-xs text-muted-foreground">Episodes</div>
@@ -52,9 +59,6 @@ export default function Profile() {
             </div>
           </div>
         </div>
-        <button className="ml-auto px-4 py-2 border rounded-full text-sm font-medium hover:bg-secondary transition-colors">
-          Edit
-        </button>
       </div>
 
       {/* Settings */}

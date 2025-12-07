@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { MOCK_SERIES, DAYS } from "@/lib/mockData";
 import SeriesCard from "@/components/SeriesCard";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Sparkles, TrendingUp, Star, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
@@ -12,6 +12,10 @@ export default function Home() {
   const featuredSeries = MOCK_SERIES[0];
   const trendingSeries = MOCK_SERIES.slice(0, 4);
   const popularSeries = MOCK_SERIES.slice(1, 5);
+  // Re-mix data for new sections
+  const newReleases = [...MOCK_SERIES].reverse().slice(0, 4);
+  const fantasyTop = MOCK_SERIES.filter(s => s.genres.includes("Fantasy")).slice(0, 4);
+  const staffPicks = [MOCK_SERIES[3], MOCK_SERIES[6], MOCK_SERIES[1], MOCK_SERIES[5]].filter(Boolean);
 
   // Day Mapping
   const dayMapping: Record<string, string> = {
@@ -120,14 +124,60 @@ export default function Home() {
         )}
       </section>
 
+      {/* New Releases Section */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center">
+            <Sparkles className="w-5 h-5 text-yellow-500 mr-2" />
+            <h2 className="text-xl font-bold font-display">New Releases</h2>
+          </div>
+          <Link href="/discover" className="text-sm font-bold text-primary hover:underline">View All</Link>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+           {newReleases.map(series => (
+             <SeriesCard key={`new-${series.id}`} series={series} />
+           ))}
+        </div>
+      </section>
+
+      {/* Top Fantasy Section */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center">
+            <Trophy className="w-5 h-5 text-purple-500 mr-2" />
+            <h2 className="text-xl font-bold font-display">Top Fantasy</h2>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+           {fantasyTop.map(series => (
+             <SeriesCard key={`fantasy-${series.id}`} series={series} />
+           ))}
+        </div>
+      </section>
+
+      {/* Staff Picks Section */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center">
+            <Star className="w-5 h-5 text-primary mr-2" />
+            <h2 className="text-xl font-bold font-display">Staff Picks</h2>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+           {staffPicks.map(series => (
+             <SeriesCard key={`staff-${series.id}`} series={series} />
+           ))}
+        </div>
+      </section>
+
       {/* Canvas Section */}
       <section className="bg-secondary/50 rounded-2xl p-6">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
           <div>
             <h2 className="text-xl font-bold font-display">Canvas Hidden Gems</h2>
             <p className="text-sm text-muted-foreground">Discover indie creators</p>
           </div>
-          <Link href="/canvas" className="text-sm font-bold text-primary flex items-center hover:underline">
+          <Link href="/canvas" className="text-sm font-bold text-primary flex items-center hover:underline mt-2 md:mt-0 self-end md:self-auto">
             View all <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </div>
